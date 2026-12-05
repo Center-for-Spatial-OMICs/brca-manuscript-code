@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplementary Figure 3f: malignant GLP1R+ fraction per Patient_Sample_Unified (interactive)</title>
+<script>/*__PLOTLY_JS__*/</script>
+<style>
+  :root {
+    --fg: #1f2328;
+    --muted: #59636e;
+    --line: #d0d7de;
+    --panel: #f6f8fa;
+    --accent: #8a6d0b;
+    --gold: #C9A227;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 22px 40px;
+    font: 13px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--fg);
+    background: #fff;
+  }
+  h1 { font-size: 18px; margin: 0 0 2px; }
+  h2 { font-size: 14px; margin: 22px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  #controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+  .ctl { display: flex; flex-direction: column; gap: 3px; }
+  .ctl > .lab {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .inline { display: flex; gap: 4px; align-items: center; }
+  select, button {
+    font: inherit;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--fg);
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: #8c959f; }
+  button.dir { min-width: 64px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; }
+  .presets button.active {
+    background: var(--gold);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .checks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .checks label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .fgroup { display: flex; flex-direction: column; gap: 2px; }
+  .fgroup .fhead { font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+  .fgroup .fhead a { font-weight: 400; font-size: 11px; color: var(--accent); cursor: pointer; }
+  .swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,.25);
+    vertical-align: -1px;
+  }
+  .actions { gap: 8px; }
+  #status { color: var(--muted); margin-left: 6px; }
+  #legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    margin: 10px 2px 0;
+    min-height: 18px;
+  }
+  #legend .lg { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #legend .lg b { margin-right: 2px; }
+  #legend .item { display: inline-flex; gap: 4px; align-items: center; }
+  #plot { width: 100%; height: 640px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { padding: 4px 8px; border-bottom: 1px solid #eaeef2; text-align: left; white-space: nowrap; }
+  th {
+    background: var(--panel);
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  th:hover { background: #eef1f4; }
+  th .arrow { color: var(--accent); margin-left: 3px; }
+  td.num, th.num { text-align: right; }
+  tr.hl td { background: #fff4cc; }
+  tbody tr:hover td { background: #fbf6e3; }
+  footer { color: var(--muted); margin-top: 14px; font-size: 11px; }
+</style>
+</head>
+<body>
+<h1>Supplementary Figure 3f: malignant GLP1R+ fraction per Patient_Sample_Unified</h1>
+<p class="sub" id="subtitle"></p>
+
+<section id="controls">
+  <div class="row">
+    <div class="ctl">
+      <span class="lab">Quick views</span>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="ctl">
+      <label class="lab" for="groupBy">Group by</label>
+      <select id="groupBy"></select>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="sortKey1">Sort by</label>
+      <div class="inline"><select id="sortKey1"></select><button class="dir" id="sortDir1"></button></div>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="sortKey2">Then by</label>
+      <div class="inline"><select id="sortKey2"></select><button class="dir" id="sortDir2"></button></div>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="colorBy">Color bars by</label>
+      <select id="colorBy"></select>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="yMetric">Bar height</label>
+      <select id="yMetric"></select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="ctl">
+      <span class="lab">Annotation tracks</span>
+      <div class="checks" id="tracks"></div>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="labelMode">X labels</label>
+      <select id="labelMode"></select>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="labelColor">Label color</label>
+      <select id="labelColor"></select>
+    </div>
+    <div class="ctl">
+      <label class="lab" for="labelSize">Label size</label>
+      <select id="labelSize"></select>
+    </div>
+    <div class="ctl">
+      <span class="lab">Value labels</span>
+      <div class="checks"><label><input type="checkbox" id="showValues"> show on bars</label></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="ctl">
+      <span class="lab">Filters (uncheck to hide samples)</span>
+      <div class="filters" id="filters"></div>
+    </div>
+  </div>
+  <div class="row actions">
+    <button id="btnReset">Reset</button>
+    <button id="btnPng">Download PNG</button>
+    <button id="btnCsv">Download CSV (current view)</button>
+    <button id="btnLink">Copy link to this view</button>
+    <span id="status"></span>
+  </div>
+</section>
+
+<div id="legend"></div>
+<div id="plot"></div>
+
+<h2 id="tableTitle">Samples in current view</h2>
+<div class="tablewrap">
+  <table id="tbl"><thead></thead><tbody></tbody></table>
+</div>
+
+<footer id="footer"></footer>
+
+<script>
+const DATA = /*__DATA_JSON__*/null;
+const CONFIG = /*__CONFIG_JSON__*/null;
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const C = CONFIG;
+  const gd = document.getElementById("plot");
+
+  // ---- Metadata fields (categorical) ---------------------------------------
+  const FIELDS = {
+    pre_post:   { label: "Pre/Post",      levels: C.levels.pre_post,   colors: C.colors.pre_post },
+    expo:       { label: "GLP1 exposure", levels: C.levels.expo,       colors: C.colors.expo },
+    rcb:        { label: "RCB",           levels: C.levels.rcb,        colors: C.colors.rcb },
+    drug_short: { label: "Drug label",    levels: C.levels.drug_short, colors: C.colors.drug_short }
+  };
+  const TRACK_FIELDS = ["pre_post", "expo", "rcb", "drug_short"];
+
+  function levelIndex(field, v) {
+    const i = FIELDS[field].levels.indexOf(String(v));
+    return i < 0 ? 999 : i;
+  }
+  function fieldColor(field, v) {
+    return FIELDS[field].colors[String(v)] || "#cccccc";
+  }
+  function patientNum(p) {
+    const m = /(\d+)/.exec(String(p));
+    return m ? Number(m[1]) : Infinity;
+  }
+  function displayValue(field, v) {
+    return field === "rcb" ? "RCB " + v : String(v);
+  }
+
+  // ---- Sort keys -------------------------------------------------------------
+  const SORT_KEYS = {
+    frac:       { label: "Malignant GLP1R+ %",       type: "num", def: "desc", get: r => r.frac },
+    rcb:        { label: "RCB",                      type: "num", def: "asc",  get: r => (r.rcb_num === null ? Infinity : r.rcb_num) },
+    pre_post:   { label: "Pre/Post",                 type: "num", def: "asc",  get: r => levelIndex("pre_post", r.pre_post) },
+    expo:       { label: "GLP1 exposure",            type: "num", def: "asc",  get: r => levelIndex("expo", r.expo) },
+    drug_short: { label: "Drug label",               type: "num", def: "asc",  get: r => levelIndex("drug_short", r.drug_short) },
+    drug:       { label: "Drug (full metadata label)", type: "str", def: "asc", get: r => r.drug },
+    patient:    { label: "Patient ID",               type: "num", def: "asc",  get: r => patientNum(r.patient) },
+    n_malig:    { label: "n malignant cells",        type: "num", def: "desc", get: r => r.n_malig },
+    n_pos:      { label: "n GLP1R+ malignant cells", type: "num", def: "desc", get: r => r.n_pos },
+    unit:       { label: "Patient_Sample_Unified",   type: "str", def: "asc",  get: r => r.unit },
+    samples:    { label: "Original sample ID(s)",    type: "str", def: "asc",  get: r => r.samples },
+    bar_order:  { label: "Overall GLP1R+ % rank",    type: "num", def: "asc",  get: r => r.bar_order }
+  };
+
+  // ---- Grouping ----------------------------------------------------------------
+  const GROUPS = {
+    none:       { label: "None",                      key: () => "",                                order: () => 0 },
+    pre_post:   { label: "Pre/Post",                  key: r => r.pre_post,                         order: r => levelIndex("pre_post", r.pre_post) },
+    expo:       { label: "GLP1 exposure",             key: r => r.expo,                             order: r => levelIndex("expo", r.expo) },
+    pre_expo:   { label: "Pre/Post \u00d7 GLP1 exposure", key: r => r.pre_post + " \u00b7 " + r.expo, order: r => levelIndex("pre_post", r.pre_post) * 10 + levelIndex("expo", r.expo) },
+    drug_short: { label: "Drug label",                key: r => r.drug_short,                       order: r => levelIndex("drug_short", r.drug_short) },
+    rcb:        { label: "RCB",                       key: r => "RCB " + r.rcb,                     order: r => levelIndex("rcb", r.rcb) },
+    patient:    { label: "Patient",                   key: r => r.patient,                          order: r => patientNum(r.patient) }
+  };
+
+  const COLOR_BY = {
+    gold:       { label: "Gold (GLP1R+, default)" },
+    pre_post:   { label: "Pre/Post" },
+    expo:       { label: "GLP1 exposure" },
+    rcb:        { label: "RCB" },
+    drug_short: { label: "Drug label" }
+  };
+
+  const Y_METRICS = {
+    frac:    { label: "% GLP1R+ among malignant cells", axis: "% GLP1R+ (malignant)", get: r => 100 * r.frac, fmt: v => v.toFixed(1) + "%", suffix: "%" },
+    n_pos:   { label: "n GLP1R+ malignant cells",       axis: "GLP1R+ malignant cells (n)", get: r => r.n_pos,   fmt: v => fmtInt(v), suffix: "" },
+    n_malig: { label: "n malignant cells",              axis: "Malignant cells (n)",        get: r => r.n_malig, fmt: v => fmtInt(v), suffix: "" }
+  };
+
+  const LABEL_MODES = { unit_rcb: "Unit + RCB", unit: "Unit only", unit_samples: "Unit + sample ID(s)", none: "Hidden" };
+  const LABEL_COLORS = { rcb: "RCB color (RCB 0 = black)", black: "Black" };
+  const LABEL_SIZES = [7, 8, 9, 10, 11, 12];
+
+  const PRESETS = [
+    { id: "default",  label: "RCB \u2192 GLP1R+ % (panel f)",  set: { group: "rcb",        k1: "frac",    d1: "desc", k2: "none",     d2: "asc" }, tracks: ["pre_post", "expo", "rcb", "drug_short"] },
+    { id: "overall",  label: "GLP1R+ % (all samples)",         set: { group: "none",       k1: "frac",    d1: "desc", k2: "none",     d2: "asc" }, tracks: ["rcb"] },
+    { id: "expo",     label: "GLP1 exposure \u2192 GLP1R+ %",   set: { group: "expo",       k1: "frac",    d1: "desc", k2: "none",     d2: "asc" }, tracks: ["expo", "rcb"] },
+    { id: "pre_expo", label: "Pre/Post \u00d7 exposure \u2192 GLP1R+ %", set: { group: "pre_expo", k1: "frac", d1: "desc", k2: "none", d2: "asc" }, tracks: ["pre_post", "expo", "rcb"] },
+    { id: "drug",     label: "Drug \u2192 GLP1R+ %",            set: { group: "drug_short", k1: "frac",    d1: "desc", k2: "none",     d2: "asc" }, tracks: ["drug_short", "rcb"] },
+    { id: "paired",   label: "Patient pairs (Pre \u2192 Post)", set: { group: "patient",    k1: "pre_post", d1: "asc", k2: "none",     d2: "asc" }, tracks: ["pre_post", "expo", "rcb"] }
+  ];
+
+  // ---- State ---------------------------------------------------------------------
+  function defaultState() {
+    return {
+      group: "rcb", k1: "frac", d1: "desc", k2: "none", d2: "asc",
+      color: "gold", y: "frac",
+      tracks: { pre_post: true, expo: true, rcb: true, drug_short: true },
+      label: "unit_rcb", labelColor: "rcb", labelSize: 10, values: false,
+      excluded: { pre_post: [], expo: [], rcb: [], drug_short: [] }
+    };
+  }
+
+  function readHash() {
+    const base = defaultState();
+    const h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    if (!h) return base;
+    try {
+      const s = JSON.parse(h);
+      return Object.assign(base, s, {
+        tracks: Object.assign(base.tracks, s.tracks || {}),
+        excluded: Object.assign(base.excluded, s.excluded || {})
+      });
+    } catch (e) {
+      return base;
+    }
+  }
+
+  let state = readHash();
+  let currentRows = [];
+  let highlighted = null;
+
+  function writeHash() {
+    const s = encodeURIComponent(JSON.stringify(state));
+    history.replaceState(null, "", "#" + s);
+  }
+
+  // ---- Helpers ---------------------------------------------------------------------
+  function fmtInt(v) { return Number(v).toLocaleString("en-US"); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  function el(tag, attrs, children) {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (k === "text") n.textContent = v;
+      else if (k === "html") n.innerHTML = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    });
+    (children || []).forEach(c => n.appendChild(c));
+    return n;
+  }
+  function fillSelect(sel, entries, value) {
+    sel.innerHTML = "";
+    entries.forEach(([v, lab]) => sel.appendChild(el("option", { value: v, text: lab })));
+    sel.value = String(value);
+  }
+  // Label text must stay legible on white: darken light colors (e.g. RCB 1 gradient #C6DBEF).
+  function readableText(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return "#000000";
+    let rgb = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+    const lum = c => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    while (lum(rgb) > 0.55) rgb = rgb.map(v => Math.round(v * 0.8));
+    return "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+  function swatch(color) {
+    return el("span", { class: "swatch", style: "background:" + color });
+  }
+
+  // ---- Data pipeline ---------------------------------------------------------------
+  function visibleRows() {
+    return DATA.filter(r => TRACK_FIELDS.every(f => !(state.excluded[f] || []).includes(String(r[f]))));
+  }
+
+  function comparator(key, dir) {
+    if (!key || key === "none") return () => 0;
+    const k = SORT_KEYS[key];
+    const s = dir === "desc" ? -1 : 1;
+    if (k.type === "str") {
+      return (a, b) => s * String(k.get(a)).localeCompare(String(k.get(b)), undefined, { numeric: true });
+    }
+    return (a, b) => {
+      const va = k.get(a), vb = k.get(b);
+      return s * ((va > vb) - (va < vb));
+    };
+  }
+
+  function sortedRows() {
+    const g = GROUPS[state.group] || GROUPS.none;
+    const c1 = comparator(state.k1, state.d1);
+    const c2 = comparator(state.k2, state.d2);
+    const cFrac = comparator("frac", "desc");
+    const cUnit = comparator("unit", "asc");
+    return visibleRows().slice().sort((a, b) =>
+      (g.order(a) - g.order(b)) || c1(a, b) || c2(a, b) || cFrac(a, b) || cUnit(a, b));
+  }
+
+  function positions(rows) {
+    const g = GROUPS[state.group] || GROUPS.none;
+    const gap = state.group === "none" ? 0 : 1;
+    const xs = [];
+    const groups = [];
+    let pos = 0;
+    let prev = null;
+    rows.forEach((r, i) => {
+      const key = g.key(r);
+      if (i === 0 || key !== prev) {
+        if (i > 0) pos += gap;
+        groups.push({ key: key, start: pos, end: pos, n: 0 });
+      }
+      const cur = groups[groups.length - 1];
+      cur.end = pos;
+      cur.n += 1;
+      xs.push(pos);
+      prev = key;
+      pos += 1;
+    });
+    return { xs: xs, groups: groups };
+  }
+
+  function barColor(r) {
+    return state.color === "gold" ? C.colors.gold : fieldColor(state.color, r[state.color]);
+  }
+
+  function tickLabel(r) {
+    if (state.label === "none") return "";
+    const color = state.labelColor === "rcb" ? readableText(r.rcb_label_color) : "#000000";
+    let txt = esc(r.unit);
+    if (state.label === "unit_rcb") txt += "<br>RCB " + esc(r.rcb);
+    if (state.label === "unit_samples") txt += "<br>" + esc(r.samples).replace(/; /g, "<br>");
+    return '<span style="color:' + color + '">' + txt + "</span>";
+  }
+
+  function hoverText(r, idx, n) {
+    const m = Y_METRICS[state.y];
+    return [
+      "<b>" + esc(r.unit) + "</b>  (position " + (idx + 1) + " of " + n + ")",
+      "GLP1R+ malignant: <b>" + (100 * r.frac).toFixed(1) + "%</b>  (" + fmtInt(r.n_pos) + " / " + fmtInt(r.n_malig) + " cells)",
+      state.y !== "frac" ? m.label + ": <b>" + m.fmt(m.get(r)) + "</b>" : null,
+      "Sample ID(s): " + esc(r.samples),
+      "Patient: " + esc(r.patient),
+      "Pre/Post: " + esc(r.pre_post),
+      "GLP1 exposure: " + esc(r.expo),
+      "Drug: " + esc(r.drug) + " (" + esc(r.drug_short) + ")",
+      "RCB: " + esc(r.rcb),
+      "Overall GLP1R+ % rank: " + r.bar_order
+    ].filter(Boolean).join("<br>");
+  }
+
+  // ---- Figure -----------------------------------------------------------------------
+  function buildFigure(rows) {
+    const n = rows.length;
+    const pos = positions(rows);
+    const xs = pos.xs;
+    const metric = Y_METRICS[state.y];
+    const activeTracks = TRACK_FIELDS.filter(f => state.tracks[f]);
+
+    const trackH = 0.042;
+    const trackGap = 0.008;
+    const block = activeTracks.length * (trackH + trackGap);
+    const mainBottom = activeTracks.length ? block + 0.015 : 0;
+    const groupHeader = state.group === "none" ? 0 : 0.06;
+    const mainTop = 1 - groupHeader;
+
+    const traces = [];
+    traces.push({
+      type: "bar",
+      x: xs,
+      y: rows.map(metric.get),
+      xaxis: "x",
+      yaxis: "y",
+      width: 0.85,
+      marker: {
+        color: rows.map(barColor),
+        line: {
+          color: rows.map(r => (r.unit === highlighted ? "#000000" : "#595959")),
+          width: rows.map(r => (r.unit === highlighted ? 2.5 : 0.6))
+        }
+      },
+      text: state.values ? rows.map(r => metric.fmt(metric.get(r))) : null,
+      textposition: "outside",
+      textfont: { size: 9 },
+      cliponaxis: false,
+      hovertext: rows.map((r, i) => hoverText(r, i, n)),
+      hovertemplate: "%{hovertext}<extra></extra>",
+      customdata: rows.map(r => r.unit),
+      showlegend: false
+    });
+
+    const layout = {
+      margin: { l: 120, r: 20, t: 20, b: 10 },
+      bargap: 0.1,
+      hovermode: "closest",
+      hoverlabel: { align: "left", bgcolor: "#ffffff", bordercolor: "#8c959f", font: { size: 12, color: "#1f2328" } },
+      plot_bgcolor: "#ffffff",
+      paper_bgcolor: "#ffffff",
+      showlegend: false,
+      yaxis: {
+        domain: [mainBottom, mainTop],
+        title: { text: metric.axis, font: { size: 12 } },
+        ticksuffix: metric.suffix,
+        rangemode: "tozero",
+        zeroline: true,
+        zerolinecolor: "#595959",
+        showline: true,
+        linecolor: "#595959",
+        gridcolor: "#eef1f4",
+        automargin: true
+      },
+      shapes: [],
+      annotations: []
+    };
+
+    activeTracks.forEach((f, i) => {
+      const axisIdx = i + 2;
+      const top = block - i * (trackH + trackGap);
+      const bottom = top - trackH;
+      traces.push({
+        type: "bar",
+        x: xs,
+        y: rows.map(() => 1),
+        xaxis: "x",
+        yaxis: "y" + axisIdx,
+        width: 0.95,
+        marker: { color: rows.map(r => fieldColor(f, r[f])), line: { color: "#ffffff", width: 0.5 } },
+        hovertext: rows.map(r => "<b>" + esc(r.unit) + "</b><br>" + FIELDS[f].label + ": " + esc(displayValue(f, r[f]))),
+        hovertemplate: "%{hovertext}<extra></extra>",
+        showlegend: false
+      });
+      layout["yaxis" + axisIdx] = {
+        domain: [Math.max(bottom, 0), top],
+        range: [0, 1],
+        showticklabels: false,
+        showgrid: false,
+        zeroline: false,
+        fixedrange: true
+      };
+      layout.annotations.push({
+        xref: "paper", yref: "paper",
+        x: -0.006, y: (top + bottom) / 2,
+        xanchor: "right", yanchor: "middle",
+        text: FIELDS[f].label,
+        showarrow: false,
+        font: { size: 11, color: "#1f2328" }
+      });
+    });
+
+    const lastAxis = activeTracks.length ? "y" + (activeTracks.length + 1) : "y";
+    const xmax = xs.length ? xs[xs.length - 1] : 0;
+    layout.xaxis = {
+      anchor: lastAxis,
+      range: [-0.6, xmax + 0.6],
+      tickmode: "array",
+      tickvals: xs,
+      ticktext: rows.map(tickLabel),
+      tickangle: -90,
+      tickfont: { size: Number(state.labelSize) },
+      showticklabels: state.label !== "none",
+      showgrid: false,
+      zeroline: false,
+      automargin: true
+    };
+
+    if (state.group !== "none") {
+      pos.groups.forEach((g, i) => {
+        layout.annotations.push({
+          xref: "x", yref: "paper",
+          x: (g.start + g.end) / 2, y: mainTop + 0.01,
+          xanchor: "center", yanchor: "bottom",
+          text: "<b>" + esc(g.key) + "</b> (n=" + g.n + ")",
+          showarrow: false,
+          font: { size: 11, color: "#1f2328" }
+        });
+        if (i > 0) {
+          const xline = g.start - 1;
+          layout.shapes.push({
+            type: "line", xref: "x", yref: "paper",
+            x0: xline, x1: xline, y0: 0, y1: 1,
+            line: { color: "#8c959f", width: 1, dash: "dot" }
+          });
+        }
+      });
+    }
+
+    return { traces: traces, layout: layout };
+  }
+
+  // ---- Legend ------------------------------------------------------------------------
+  function renderLegend() {
+    const box = document.getElementById("legend");
+    box.innerHTML = "";
+    const fields = [];
+    if (state.color !== "gold") fields.push({ f: state.color, title: "Bar color: " + FIELDS[state.color].label });
+    TRACK_FIELDS.filter(f => state.tracks[f] && f !== state.color)
+      .forEach(f => fields.push({ f: f, title: FIELDS[f].label + " track" }));
+    if (state.color === "gold") {
+      box.appendChild(el("div", { class: "lg" }, [
+        el("b", { text: "Bars:" }),
+        el("span", { class: "item" }, [swatch(C.colors.gold), document.createTextNode(" " + Y_METRICS[state.y].label)])
+      ]));
+    }
+    fields.forEach(spec => {
+      const present = new Set(currentRows.map(r => String(r[spec.f])));
+      const items = FIELDS[spec.f].levels.filter(v => present.has(v)).map(v =>
+        el("span", { class: "item" }, [swatch(fieldColor(spec.f, v)), document.createTextNode(" " + displayValue(spec.f, v))]));
+      box.appendChild(el("div", { class: "lg" }, [el("b", { text: spec.title + ":" })].concat(items)));
+    });
+    if (state.label !== "none" && state.labelColor === "rcb") {
+      const items = FIELDS.rcb.levels.map(v =>
+        el("span", { class: "item" }, [swatch(readableText(C.rcb_label_colors[v])), document.createTextNode(" " + v)]));
+      box.appendChild(el("div", { class: "lg" }, [el("b", { text: "Label text (RCB):" })].concat(items)));
+    }
+  }
+
+  // ---- Table -----------------------------------------------------------------------------
+  const COLUMNS = [
+    { id: "pos",        label: "#",                       num: true,  sort: null,         get: (r, i) => i + 1 },
+    { id: "unit",       label: "Patient_Sample_Unified",  num: false, sort: "unit",       get: r => r.unit },
+    { id: "samples",    label: "Original sample ID(s)",   num: false, sort: "samples",    get: r => r.samples },
+    { id: "patient",    label: "Patient",                 num: false, sort: "patient",    get: r => r.patient },
+    { id: "pre_post",   label: "Pre/Post",                num: false, sort: "pre_post",   get: r => r.pre_post, field: "pre_post" },
+    { id: "expo",       label: "GLP1 exposure",           num: false, sort: "expo",       get: r => r.expo, field: "expo" },
+    { id: "drug",       label: "Drug (metadata)",         num: false, sort: "drug",       get: r => r.drug },
+    { id: "drug_short", label: "Drug label",              num: false, sort: "drug_short", get: r => r.drug_short, field: "drug_short" },
+    { id: "rcb",        label: "RCB",                     num: true,  sort: "rcb",        get: r => r.rcb, field: "rcb" },
+    { id: "n_malig",    label: "n malignant",             num: true,  sort: "n_malig",    get: r => fmtInt(r.n_malig) },
+    { id: "n_pos",      label: "n GLP1R+ malignant",      num: true,  sort: "n_pos",      get: r => fmtInt(r.n_pos) },
+    { id: "frac",       label: "GLP1R+ %",                num: true,  sort: "frac",       get: r => (100 * r.frac).toFixed(2) },
+    { id: "bar_order",  label: "Overall rank",            num: true,  sort: "bar_order",  get: r => r.bar_order }
+  ];
+
+  function renderTable() {
+    const thead = document.querySelector("#tbl thead");
+    const tbody = document.querySelector("#tbl tbody");
+    thead.innerHTML = "";
+    tbody.innerHTML = "";
+    const tr = el("tr");
+    COLUMNS.forEach(c => {
+      const th = el("th", { class: c.num ? "num" : "", title: c.sort ? "Click to sort plot and table" : "" });
+      th.appendChild(document.createTextNode(c.label));
+      if (c.sort && state.k1 === c.sort) {
+        th.appendChild(el("span", { class: "arrow", text: state.d1 === "desc" ? "\u25BC" : "\u25B2" }));
+      }
+      if (c.sort) {
+        th.addEventListener("click", () => {
+          if (state.k1 === c.sort) {
+            state.d1 = state.d1 === "desc" ? "asc" : "desc";
+          } else {
+            state.k1 = c.sort;
+            state.d1 = SORT_KEYS[c.sort].def;
+          }
+          update();
+        });
+      }
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+
+    currentRows.forEach((r, i) => {
+      const row = el("tr", { "data-unit": r.unit });
+      if (r.unit === highlighted) row.classList.add("hl");
+      COLUMNS.forEach(c => {
+        const td = el("td", { class: c.num ? "num" : "" });
+        if (c.field) td.appendChild(swatch(fieldColor(c.field, r[c.field])));
+        td.appendChild(document.createTextNode((c.field ? " " : "") + c.get(r, i)));
+        row.appendChild(td);
+      });
+      row.addEventListener("mouseenter", () => setHighlight(r.unit, false));
+      row.addEventListener("mouseleave", () => setHighlight(null, false));
+      tbody.appendChild(row);
+    });
+    document.getElementById("tableTitle").textContent =
+      "Samples in current view (" + currentRows.length + " of " + DATA.length + ")";
+  }
+
+  function setHighlight(unit, scrollRow) {
+    if (highlighted === unit) return;
+    highlighted = unit;
+    if (gd.data && gd.data.length) {
+      Plotly.restyle(gd, {
+        "marker.line.color": [currentRows.map(r => (r.unit === unit ? "#000000" : "#595959"))],
+        "marker.line.width": [currentRows.map(r => (r.unit === unit ? 2.5 : 0.6))]
+      }, [0]);
+    }
+    document.querySelectorAll("#tbl tbody tr").forEach(tr => {
+      const on = tr.getAttribute("data-unit") === unit;
+      tr.classList.toggle("hl", on);
+      if (on && scrollRow) tr.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  // ---- Controls ----------------------------------------------------------------------------
+  const ui = {
+    groupBy: document.getElementById("groupBy"),
+    sortKey1: document.getElementById("sortKey1"),
+    sortKey2: document.getElementById("sortKey2"),
+    sortDir1: document.getElementById("sortDir1"),
+    sortDir2: document.getElementById("sortDir2"),
+    colorBy: document.getElementById("colorBy"),
+    yMetric: document.getElementById("yMetric"),
+    labelMode: document.getElementById("labelMode"),
+    labelColor: document.getElementById("labelColor"),
+    labelSize: document.getElementById("labelSize"),
+    showValues: document.getElementById("showValues")
+  };
+
+  function dirText(d) { return d === "desc" ? "\u25BC desc" : "\u25B2 asc"; }
+
+  function syncControls() {
+    fillSelect(ui.groupBy, Object.entries(GROUPS).map(([k, v]) => [k, v.label]), state.group);
+    const sortEntries = Object.entries(SORT_KEYS).map(([k, v]) => [k, v.label]);
+    fillSelect(ui.sortKey1, sortEntries, state.k1);
+    fillSelect(ui.sortKey2, [["none", "(none)"]].concat(sortEntries), state.k2);
+    ui.sortDir1.textContent = dirText(state.d1);
+    ui.sortDir2.textContent = dirText(state.d2);
+    ui.sortDir2.disabled = state.k2 === "none";
+    fillSelect(ui.colorBy, Object.entries(COLOR_BY).map(([k, v]) => [k, v.label]), state.color);
+    fillSelect(ui.yMetric, Object.entries(Y_METRICS).map(([k, v]) => [k, v.label]), state.y);
+    fillSelect(ui.labelMode, Object.entries(LABEL_MODES), state.label);
+    fillSelect(ui.labelColor, Object.entries(LABEL_COLORS), state.labelColor);
+    fillSelect(ui.labelSize, LABEL_SIZES.map(s => [String(s), s + " px"]), state.labelSize);
+    ui.showValues.checked = !!state.values;
+
+    const tracks = document.getElementById("tracks");
+    tracks.innerHTML = "";
+    TRACK_FIELDS.forEach(f => {
+      const cb = el("input", { type: "checkbox" });
+      cb.checked = !!state.tracks[f];
+      cb.addEventListener("change", () => { state.tracks[f] = cb.checked; update(); });
+      tracks.appendChild(el("label", {}, [cb, document.createTextNode(FIELDS[f].label)]));
+    });
+
+    const filters = document.getElementById("filters");
+    filters.innerHTML = "";
+    TRACK_FIELDS.forEach(f => {
+      const present = new Set(DATA.map(r => String(r[f])));
+      const levels = FIELDS[f].levels.filter(v => present.has(v));
+      const box = el("div", { class: "checks" });
+      levels.forEach(v => {
+        const cb = el("input", { type: "checkbox" });
+        cb.checked = !(state.excluded[f] || []).includes(v);
+        cb.addEventListener("change", () => {
+          const set = new Set(state.excluded[f] || []);
+          if (cb.checked) set.delete(v); else set.add(v);
+          state.excluded[f] = Array.from(set);
+          update();
+        });
+        const nIn = DATA.filter(r => String(r[f]) === v).length;
+        box.appendChild(el("label", {}, [cb, swatch(fieldColor(f, v)), document.createTextNode(displayValue(f, v) + " (" + nIn + ")")]));
+      });
+      const allLink = el("a", { text: "all", onclick: () => { state.excluded[f] = []; update(); } });
+      filters.appendChild(el("div", { class: "fgroup" }, [
+        el("div", { class: "fhead" }, [document.createTextNode(FIELDS[f].label), allLink]),
+        box
+      ]));
+    });
+
+    const presets = document.getElementById("presets");
+    presets.innerHTML = "";
+    PRESETS.forEach(p => {
+      const active = Object.entries(p.set).every(([k, v]) => state[k] === v);
+      const b = el("button", { class: active ? "active" : "", text: p.label });
+      b.addEventListener("click", () => {
+        Object.assign(state, p.set);
+        TRACK_FIELDS.forEach(f => { state.tracks[f] = p.tracks.includes(f); });
+        update();
+      });
+      presets.appendChild(b);
+    });
+  }
+
+  ui.groupBy.addEventListener("change", () => { state.group = ui.groupBy.value; update(); });
+  ui.sortKey1.addEventListener("change", () => { state.k1 = ui.sortKey1.value; state.d1 = SORT_KEYS[state.k1].def; update(); });
+  ui.sortKey2.addEventListener("change", () => {
+    state.k2 = ui.sortKey2.value;
+    if (state.k2 !== "none") state.d2 = SORT_KEYS[state.k2].def;
+    update();
+  });
+  ui.sortDir1.addEventListener("click", () => { state.d1 = state.d1 === "desc" ? "asc" : "desc"; update(); });
+  ui.sortDir2.addEventListener("click", () => { state.d2 = state.d2 === "desc" ? "asc" : "desc"; update(); });
+  ui.colorBy.addEventListener("change", () => { state.color = ui.colorBy.value; update(); });
+  ui.yMetric.addEventListener("change", () => { state.y = ui.yMetric.value; update(); });
+  ui.labelMode.addEventListener("change", () => { state.label = ui.labelMode.value; update(); });
+  ui.labelColor.addEventListener("change", () => { state.labelColor = ui.labelColor.value; update(); });
+  ui.labelSize.addEventListener("change", () => { state.labelSize = Number(ui.labelSize.value); update(); });
+  ui.showValues.addEventListener("change", () => { state.values = ui.showValues.checked; update(); });
+
+  document.getElementById("btnReset").addEventListener("click", () => { state = defaultState(); update(); });
+  document.getElementById("btnPng").addEventListener("click", () => {
+    Plotly.downloadImage(gd, { format: "png", width: 1800, height: 760, scale: 2, filename: C.file_stem + "_view" });
+  });
+  document.getElementById("btnCsv").addEventListener("click", () => {
+    const cols = ["position", "Patient_Sample_Unified", "Sample_ID_use", "Patient_ID", "Pre_post", "expo",
+      "Patient_details_drug", "drug_short", "RCB", "n_malig", "n_malig_pos", "frac_pos_malig", "rank_overall"];
+    const q = v => {
+      const s = String(v === null || v === undefined ? "" : v);
+      return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const lines = [cols.join(",")].concat(currentRows.map((r, i) => [
+      i + 1, r.unit, r.samples, r.patient, r.pre_post, r.expo, r.drug, r.drug_short, r.rcb,
+      r.n_malig, r.n_pos, r.frac, r.bar_order
+    ].map(q).join(",")));
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: C.file_stem + "_view.csv" });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  document.getElementById("btnLink").addEventListener("click", () => {
+    const status = document.getElementById("status");
+    const done = ok => { status.textContent = ok ? "Link copied." : "Copy the address bar URL to share this view."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false));
+    } else {
+      done(false);
+    }
+  });
+
+  // ---- Update loop -----------------------------------------------------------------------------
+  function update() {
+    currentRows = sortedRows();
+    if (highlighted && !currentRows.some(r => r.unit === highlighted)) highlighted = null;
+    syncControls();
+    const fig = buildFigure(currentRows);
+    Plotly.react(gd, fig.traces, fig.layout, {
+      responsive: true,
+      displaylogo: false,
+      toImageButtonOptions: { format: "png", width: 1800, height: 760, scale: 2, filename: C.file_stem + "_view" }
+    });
+    renderLegend();
+    renderTable();
+    writeHash();
+    document.getElementById("status").textContent = "";
+  }
+
+  document.getElementById("subtitle").textContent = C.subtitle;
+  document.getElementById("footer").textContent = C.footer;
+
+  Plotly.newPlot(gd, [], {}, { responsive: true }).then(() => {
+    update();
+    gd.on("plotly_hover", ev => {
+      const p = ev.points && ev.points[0];
+      if (p && p.curveNumber === 0) setHighlight(currentRows[p.pointIndex].unit, true);
+    });
+    gd.on("plotly_unhover", () => setHighlight(null, false));
+  });
+})();
+</script>
+</body>
+</html>

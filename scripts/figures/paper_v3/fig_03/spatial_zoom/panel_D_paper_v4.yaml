@@ -1,0 +1,34 @@
+query_slug: query_interface_malig_high_env_pair
+query_type: interface_malig_pair
+output_dir: results/figures/paper_v4/fig_03/panel_D
+query_file: tables/spatial_zoom_query.txt
+archive_under_spatial_zoom_plot: true
+qs_dir: results/organize_objects/Split_objects
+assay: Nanostring
+fig_width: 5
+fig_height: 5
+dpi: 300
+good_quality_only: false
+niche_col: CN_k20_n5
+interface_s2_col: CN_interface_s2
+interface_s3_col: CN_interface_s3
+malig_pair_values:
+  - "3_1"
+  - "1_3"
+interface_na_token: "<NA>"
+min_cells_per_fov: 50
+target_cells_per_fov: 1500
+plot_boundary: segmentation
+rank_boundary: centroids
+fov_crop: true
+fov_crop_padding: 0.05
+pt_size: 1.2
+border_size: 0.5
+legend_position: bottom
+glp1r_col: GLP1R_pos
+layers:
+  - feature: Inst_Celltype
+    stem_suffix: celltype
+panels:
+  - group: GLP1_expo
+    sample: Core_53145_slide7
