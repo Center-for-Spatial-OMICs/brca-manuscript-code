@@ -1,8 +1,10 @@
-# [MANUSCRIPT TITLE]
+# The effect of GLP1 Receptor Targeting Agents on Chemoimmunotherapy Effectiveness in Triple-Negative Breast Cancer
 
 Code accompanying the manuscript:
 
-> [AUTHORS]. **[MANUSCRIPT TITLE]**. [JOURNAL OR PREPRINT SERVER], [YEAR]. [MANUSCRIPT STATUS / DOI]
+> Bethania Santos<sup>1a</sup>, Maycon Marção<sup>2,3a</sup>, Ishrat Durdana<sup>1</sup>, Felipe Segato Dezem<sup>2,3</sup>, Lavanya Vumma<sup>1</sup>, Hannah Chasteen<sup>2,3</sup>, Brian Lee<sup>1</sup>, Song Zhang<sup>4</sup>, Cheryl Lewis<sup>4</sup>, Yan Peng<sup>5</sup>, Alexis LeVee<sup>6</sup>, Megan Wong<sup>6</sup>, Joanne Mortimer<sup>6</sup>, Philipp E. Scherer<sup>7</sup>, Heather McArthur<sup>1*</sup>, Jasmine T. Plummer<sup>2,3,*</sup>, Joshua Gruber<sup>1*</sup>. **The effect of GLP1 Receptor Targeting Agents on Chemoimmunotherapy Effectiveness in Triple-Negative Breast Cancer**. Manuscript submitted, 2026.
+>
+> <sup>a</sup>Contributed equally as co-first author. <sup>*</sup>Corresponding author.
 
 This repository contains the code that builds the figures of the manuscript from the processed CosMx spatial single-cell data: one runner per figure, the panel builders it calls, and the shared plotting helpers. It is a curated release; exploratory and development work is not included.
 
